@@ -1,0 +1,78 @@
+{% extends 'core/base.html' %}
+{% block content %}
+<div class="container mt-5 text-center">
+  <h2>Go Premium ⭐ ₦5,000 / annum</h2>
+  <p>Unlock Herbal Mix Videos + Exercise Tips + 1-on-1 Consultation</p>
+
+  <div class="card p-4 mx-auto" style="max-width:500px">
+    <h4>Pay Instantly With Paystack</h4>
+    <p class="text-muted">Card, Bank Transfer, or USSD — Activated Immediately!</p>
+
+    <button id="paystack-button" type="button" class="btn btn-success btn-lg w-100 mb-3"
+            data-public-key="{{ paystack_public_key }}"
+            data-email="{{ request.user.email }}"
+            data-username="{{ request.user.username }}">
+      💳 Pay ₦5,000 With Paystack
+    </button>
+    <p id="paystack-message" class="small text-danger" role="status" aria-live="polite"></p>
+
+    <hr>
+    <h4>Or Pay With Bank Transfer</h4>
+    <p>Transfer ₦5,000 to:<br><b>Okeke John Arinze - 0113554976 - GTB</b><br>Use your username as narration</p>
+    <a href="/premium/consultation/" class="btn btn-success w-100">I Have Paid - Request Activation</a>
+    <a href="{% url 'profile' %}" class="btn btn-outline-secondary mb-3">Back to Profile</a>
+    <p class="mt-2"><small>Bank transfer: Admin will activate you within 24hrs</small></p>
+  </div>
+</div>
+
+<script src="https://js.paystack.co/v2/inline.js"></script>
+<script>
+var paystackButton = document.getElementById('paystack-button');
+var paystackMessage = document.getElementById('paystack-message');
+var verificationUrl = "{% url 'verify_payment' 'PAYSTACK_REFERENCE' %}";
+
+paystackButton.addEventListener('click', function(){
+  var publicKey = paystackButton.dataset.publicKey;
+  var email = paystackButton.dataset.email;
+
+  if (!publicKey || !email) {
+    paystackMessage.textContent = 'Payment is not configured correctly. Please contact support.';
+    return;
+  }
+
+  if (typeof window.PaystackPop === 'undefined') {
+    paystackMessage.textContent = 'Paystack could not be loaded. Check your connection and try again.';
+    return;
+  }
+
+  paystackMessage.textContent = '';
+  paystackButton.disabled = true;
+
+  try {
+    var popup = new window.PaystackPop();
+    popup.newTransaction({
+    key: publicKey,
+    email: email,
+    amount: 500000, // ₦5,000 in kobo
+    currency: 'NGN',
+    reference: 'SS-' + Date.now() + '-' + Math.floor(Math.random() * 1000000),
+    metadata: { username: paystackButton.dataset.username },
+    onSuccess: function(response){
+      window.location.href = verificationUrl.replace('PAYSTACK_REFERENCE', encodeURIComponent(response.reference));
+    },
+    onCancel: function(){
+      paystackButton.disabled = false;
+      paystackMessage.textContent = 'Payment cancelled. You can try again.';
+    },
+    onError: function(error){
+      paystackButton.disabled = false;
+      paystackMessage.textContent = error.message || 'Paystack could not start checkout. Please try again.';
+    }
+  });
+  } catch (error) {
+    paystackButton.disabled = false;
+    paystackMessage.textContent = error.message || 'Paystack could not start checkout. Please try again.';
+  }
+});
+</script>
+{% endblock %}

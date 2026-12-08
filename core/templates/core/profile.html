@@ -1,0 +1,30 @@
+{% extends 'core/base.html' %}
+{% block content %}
+<div class="container py-4">
+  <h2>👤 My Profile</h2>
+  <p class="lead">Welcome to your space, <b>{{ user.username }}!</b></p>
+
+  <div class="d-flex flex-wrap gap-2 mb-4">
+    <a href="{% url 'write_post' %}" class="btn btn-success btn-lg">✍️ Write a Post (FREE)</a>
+    <a href="{% url 'premium_home' %}" class="btn btn-warning btn-lg">⭐ Go Premium - Videos + 1-on-1</a>
+  </div>
+
+  <h3>📝 My Posts</h3>
+  {% for post in my_posts %}
+    <div class="card mb-3">
+      <div class="card-body">
+        <h5>{{ post.title }}</h5>
+        {% if post.approved %}
+          <span class="badge bg-success">✅ Approved & Live</span>
+        {% else %}
+          <span class="badge bg-warning text-dark">⏳ Waiting for Admin Approval</span>
+        {% endif %}
+      </div>
+    </div>
+  {% empty %}
+    <p>You haven't written any posts yet. Click Write a Post above!</p>
+  {% endfor %}
+
+  <a href="{% url 'logout' %}">Logout</a>
+</div>
+{% endblock %}

@@ -1,0 +1,55 @@
+{% extends 'core/base.html' %}
+{% block content %}
+<div class="container py-4">
+
+  <div class="text-center mb-4" style="background:#FFF8E1; padding:25px; border-radius:15px;">
+    <h2>⭐ Welcome {{ user.username }} - Premium Portal ⭐</h2>
+    <p class="lead">Your exclusive space for videos & 1-on-1 help</p>
+    <div class="d-flex flex-wrap justify-content-center gap-2">
+      <a href="{% url 'consultation' %}" class="btn btn-danger btn-lg">💬 Ask for 1-on-1 Consultation</a>
+      <a href="{% url 'profile' %}" class="btn btn-outline-primary">← Back to Profile</a>
+      <a href="{% url 'logout' %}" class="btn btn-outline-secondary">Logout</a>
+    </div>
+  </div>
+
+  <h3>🎥 Premium Videos</h3>
+  <div class="row">
+    {% for video in videos %}
+    <div class="col-md-4 mb-3">
+      <div class="card h-100 shadow-sm" style="border-radius:12px;">
+        <div class="card-body">
+          <h5>{{ video.title }}</h5>
+          <p>{{ video.description }}</p>
+          <a href="{{ video.video_url }}" target="_blank" class="btn btn-success w-100">▶️ Watch Video</a>
+        </div>
+      </div>
+    </div>
+    {% empty %}
+    <p>No videos yet — check back soon!</p>
+    {% endfor %}
+  </div>
+
+  <h3 class="mt-4">💬 My Consultations</h3>
+  {% for c in consultations %}
+  <div class="card mb-3" style="border-radius:12px;">
+    <div class="card-body">
+      <b>Your Question:</b> {{ c.question }}<br>
+      <b>Status:</b>
+      {% if c.admin_reply %}
+        <span class="badge bg-success">✅ Answered</span>
+      {% else %}
+        <span class="badge bg-warning text-dark">⏳ Waiting for Admin</span>
+      {% endif %}
+      {% if c.admin_reply %}
+      <div class="mt-2 p-3" style="background:#E8F5E9; border-radius:10px;">
+        <b>Admin Reply:</b><br>{{ c.admin_reply }}
+      </div>
+      {% endif %}
+    </div>
+  </div>
+  {% empty %}
+  <p>You haven't asked any questions yet. Click "Ask for 1-on-1" above!</p>
+  {% endfor %}
+
+</div>
+{% endblock %}

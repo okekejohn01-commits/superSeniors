@@ -1,0 +1,59 @@
+{% extends 'core/base.html' %}
+{% block content %}
+<div class="container py-4">
+  <div class="row justify-content-center">
+    <div class="col-md-7">
+
+      <div class="text-center mb-4" style="background:#FFF8E1; padding:25px; border-radius:15px;">
+        <h2>✍️ Write a Post</h2>
+        <p class="lead">Share your story with other seniors!</p>
+      </div>
+
+      <div class="card shadow-sm" style="border-radius:15px;">
+        <div class="card-body p-4">
+          <form method="POST" enctype="multipart/form-data">
+            {% csrf_token %}
+
+            {% for field in form %}
+              <div class="mb-3">
+                <label class="form-label" style="font-size:18px; font-weight:bold; display:block;">
+                  {{ field.label }}
+                </label>
+                {{ field }}
+                {% for error in field.errors %}
+                  <div class="text-danger">{{ error }}</div>
+                {% endfor %}
+              </div>
+            {% endfor %}
+
+            <button type="submit" class="btn btn-success btn-lg w-100">
+              📩 Submit for Approval
+            </button>
+            <a href="{% url 'home' %}" class="btn btn-outline-secondary w-100 mt-2">
+              ← Back to Blog
+            </a>
+          </form>
+        </div>
+      </div>
+
+      <p class="text-center text-muted mt-3">
+        💛 Admin will review it. Once approved, everyone can see it!
+      </p>
+
+    </div>
+  </div>
+</div>
+
+<style>
+  input[type="text"], select, textarea {
+    width: 100%;
+    padding: 12px;
+    font-size: 17px;
+    border-radius: 10px;
+    border: 1px solid #ccc;
+  }
+  textarea {
+    min-height: 160px;
+  }
+</style>
+{% endblock %}

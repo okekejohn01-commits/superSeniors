@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#174b3a">
+  <meta name="description" content="A welcoming community for over-50s to share healthy living, real stories, and advice.">
+  <title>50+ SuperSeniors | Strong. Wise. Still Thriving.</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=DM+Serif+Display&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+      --forest: #174b3a;
+      --forest-dark: #10382d;
+      --leaf: #dcefe1;
+      --paper: #f5f8f3;
+      --white: #ffffff;
+      --ink: #1d3029;
+      --muted: #52635c;
+      --gold: #f2c45e;
+      --coral: #c94f3d;
+      --line: #d6e0d8;
+      --body-font: "Atkinson Hyperlegible", Verdana, sans-serif;
+      --display-font: "DM Serif Display", Georgia, serif;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: var(--body-font);
+      font-size: 18px;
+      line-height: 1.6;
+    }
+    a { color: inherit; }
+    a:focus-visible, video:focus-visible {
+      outline: 3px solid var(--coral);
+      outline-offset: 4px;
+    }
+    .wrap { width: min(1160px, calc(100% - 48px)); margin-inline: auto; }
+    .skip-link {
+      position: absolute;
+      top: 8px;
+      left: 8px;
+      z-index: 5;
+      padding: 10px 16px;
+      background: var(--white);
+      color: var(--forest-dark);
+      transform: translateY(-150%);
+    }
+    .skip-link:focus { transform: translateY(0); }
+
+    .site-header { background: var(--forest); color: var(--white); }
+    .nav-row {
+      min-height: 78px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      color: var(--white);
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 21px;
+    }
+    .brand-mark {
+      display: grid;
+      place-items: center;
+      width: 46px;
+      height: 46px;
+      border: 2px solid var(--gold);
+      border-radius: 50%;
+      color: var(--gold);
+      font-size: 16px;
+    }
+    .nav-links { display: flex; align-items: center; gap: 8px; }
+    .nav-links a {
+      min-height: 46px;
+      display: inline-flex;
+      align-items: center;
+      padding: 8px 14px;
+      border-radius: 4px;
+      color: var(--white);
+      text-decoration: none;
+      font-weight: 700;
+    }
+    .nav-links a:hover { background: rgba(255,255,255,.12); }
+    .nav-links .nav-join { background: var(--gold); color: var(--forest-dark); }
+    .nav-links .nav-join:hover { background: #ffda7c; }
+
+    .hero { background: var(--leaf); overflow: hidden; }
+    .hero-inner {
+      min-height: 490px;
+      display: grid;
+      grid-template-columns: 1.04fr .96fr;
+      align-items: center;
+      gap: 52px;
+      padding-block: 54px;
+    }
+    .eyebrow {
+      margin: 0 0 14px;
+      color: var(--forest);
+      font-size: 15px;
+      font-weight: 700;
+      text-transform: uppercase;
+    }
+    h1, h2, h3, p { margin-top: 0; }
+    h1, h2, h3 { font-family: var(--display-font); font-weight: 400; line-height: 1.12; }
+    h1 { max-width: 620px; margin-bottom: 20px; font-size: 58px; }
+    .hero-copy { max-width: 570px; margin-bottom: 28px; color: #354c42; font-size: 21px; }
+    .actions { display: flex; flex-wrap: wrap; gap: 12px; }
+    .button {
+      min-height: 52px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 12px 20px;
+      border: 2px solid transparent;
+      border-radius: 4px;
+      background: var(--forest);
+      color: var(--white);
+      text-decoration: none;
+      font-weight: 700;
+    }
+    .button:hover { background: var(--forest-dark); color: var(--white); }
+    .button-secondary { border-color: var(--forest); background: transparent; color: var(--forest-dark); }
+    .button-secondary:hover { background: var(--white); color: var(--forest-dark); }
+    .hero-visual { position: relative; }
+    .hero-visual img {
+      display: block;
+      width: 100%;
+      aspect-ratio: 1.22;
+      object-fit: cover;
+      border-radius: 6px;
+    }
+    .photo-note {
+      position: absolute;
+      right: -14px;
+      bottom: 20px;
+      max-width: 235px;
+      padding: 14px 18px;
+      background: var(--gold);
+      color: var(--forest-dark);
+      font-weight: 700;
+    }
+
+    .stories-section { padding-block: 72px 80px; }
+    .section-heading {
+      display: flex;
+      align-items: end;
+      justify-content: space-between;
+      gap: 24px;
+      margin-bottom: 28px;
+    }
+    .section-heading h2 { margin-bottom: 8px; font-size: 42px; }
+    .section-heading p { margin: 0; color: var(--muted); font-size: 19px; }
+    .text-link { color: var(--forest); font-weight: 700; text-decoration-thickness: 2px; text-underline-offset: 4px; }
+    .story-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; gap: 22px; }
+    .story {
+      min-width: 0;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      background: var(--white);
+    }
+    .story-featured { grid-column: 1 / -1; display: grid; grid-template-columns: 1fr 1fr; }
+    .story-media { min-width: 0; background: var(--leaf); }
+    .story-media img, .story-media video {
+      display: block;
+      width: 100%;
+      height: 100%;
+      min-height: 240px;
+      max-height: 390px;
+      object-fit: cover;
+    }
+    .story-featured .story-media img, .story-featured .story-media video { min-height: 350px; }
+    .story-content { padding: 26px; }
+    .story-featured .story-content { align-self: center; padding: 40px; }
+    .category {
+      display: inline-block;
+      margin-bottom: 12px;
+      color: var(--coral);
+      font-size: 14px;
+      font-weight: 700;
+      text-transform: uppercase;
+    }
+    .story h3 { margin-bottom: 12px; font-size: 28px; overflow-wrap: anywhere; }
+    .story-featured h3 { font-size: 38px; }
+    .story-excerpt { margin-bottom: 18px; color: #3e5148; }
+    .story-byline { margin: 0; color: var(--muted); font-size: 16px; }
+    .empty-state { grid-column: 1 / -1; padding: 36px; border: 1px solid var(--line); background: var(--white); }
+
+    .community-band { background: var(--forest-dark); color: var(--white); }
+    .community-inner {
+      display: grid;
+      grid-template-columns: 1.15fr .85fr;
+      align-items: center;
+      gap: 36px;
+      padding-block: 48px;
+    }
+    .community-inner h2 { margin-bottom: 12px; font-size: 38px; }
+    .community-inner p { max-width: 670px; margin: 0; color: #e0ede5; font-size: 19px; }
+    .community-inner .button { justify-self: end; background: var(--gold); color: var(--forest-dark); }
+    .community-inner .button:hover { background: #ffda7c; }
+
+    .partners { padding-block: 52px; }
+    .partners-heading { margin-bottom: 22px; font-size: 30px; }
+    .partner-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+    .partner { min-width: 0; text-align: center; }
+    .partner img {
+      display: block;
+      width: 100%;
+      height: 150px;
+      object-fit: cover;
+      border-radius: 4px;
+      background: var(--leaf);
+    }
+    .partner-name { margin: 10px 0 0; color: var(--muted); font-size: 16px; }
+    .no-partners { color: var(--muted); }
+    .site-footer { padding-block: 22px; background: #e4ece5; color: #354c42; }
+    .footer-inner { display: flex; justify-content: space-between; gap: 20px; font-size: 16px; }
+    .footer-inner p { margin: 0; }
+
+    @media (max-width: 760px) {
+      body { font-size: 18px; }
+      .wrap { width: min(100% - 32px, 600px); }
+      .nav-row { align-items: flex-start; flex-direction: column; gap: 10px; padding-block: 14px; }
+      .nav-links { width: 100%; flex-wrap: wrap; gap: 4px; }
+      .nav-links a { padding-inline: 10px; }
+      .hero-inner { min-height: 0; grid-template-columns: 1fr; gap: 28px; padding-block: 42px; }
+      h1 { max-width: 540px; font-size: 44px; }
+      .hero-copy { font-size: 19px; }
+      .hero-visual { padding-right: 10px; }
+      .hero-visual img { aspect-ratio: 1.45; }
+      .photo-note { right: 0; bottom: 12px; max-width: 200px; }
+      .stories-section { padding-block: 52px; }
+      .section-heading { align-items: flex-start; flex-direction: column; gap: 8px; }
+      .section-heading h2 { font-size: 36px; }
+      .story-grid { grid-template-columns: 1fr; }
+      .story-featured { grid-column: auto; grid-template-columns: 1fr; }
+      .story-featured .story-media img, .story-featured .story-media video { min-height: 220px; max-height: 300px; }
+      .story-featured .story-content { padding: 26px; }
+      .story-featured h3 { font-size: 32px; }
+      .community-inner { grid-template-columns: 1fr; gap: 24px; padding-block: 38px; }
+      .community-inner h2 { font-size: 33px; }
+      .community-inner .button { justify-self: start; }
+      .partner-grid { grid-template-columns: 1fr 1fr; }
+      .partner img { height: 130px; }
+      .footer-inner { flex-direction: column; gap: 6px; }
+    }
+    @media (max-width: 420px) {
+      h1 { font-size: 38px; }
+      .actions { align-items: stretch; flex-direction: column; }
+      .button { width: 100%; }
+      .partner-grid { grid-template-columns: 1fr; }
+      .partner img { height: 180px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap nav-row">
+      <a class="brand" href="{% url 'home' %}" aria-label="50+ SuperSeniors home">
+        <span class="brand-mark" aria-hidden="true">50+</span>
+        <span>SuperSeniors</span>
+      </a>
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="#stories">Stories</a>
+        <a href="{% url 'premium_home' %}">Premium</a>
+        {% if user.is_authenticated %}
+          <a href="{% url 'profile' %}">My profile</a>
+          <a class="nav-join" href="{% url 'write_post' %}">Write a story</a>
+          <a href="{% url 'logout' %}">Log out</a>
+        {% else %}
+          <a href="{% url 'login' %}">Log in</a>
+          <a class="nav-join" href="{% url 'signup' %}">Join us</a>
+        {% endif %}
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="wrap hero-inner">
+        <div>
+          <p class="eyebrow">A community for your next chapter</p>
+          <h1 id="hero-title">Your best years are still being written.</h1>
+          <p class="hero-copy">Find practical ideas for healthy living, hear honest stories from people like you, and share what you have learned along the way.</p>
+          <div class="actions">
+            {% if user.is_authenticated %}
+              <a class="button" href="{% url 'write_post' %}">Share your story</a>
+              <a class="button button-secondary" href="#stories">Read community stories</a>
+            {% else %}
+              <a class="button" href="{% url 'signup' %}">Join the community</a>
+              <a class="button button-secondary" href="#stories">Explore the stories</a>
+            {% endif %}
+          </div>
+        </div>
+        <div class="hero-visual">
+          <img src="/media/posts/h21.jpg" alt="A fresh meal with fruit, vegetables, and greens">
+          <div class="photo-note">Small choices. A fuller life.</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="stories-section wrap" id="stories" aria-labelledby="stories-title">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">From the community</p>
+          <h2 id="stories-title">Ideas and stories worth sharing</h2>
+          <p>Real experiences, fresh perspectives, and everyday inspiration.</p>
+        </div>
+        {% if user.is_authenticated %}
+          <a class="text-link" href="{% url 'write_post' %}">Add your voice</a>
+        {% endif %}
+      </div>
+
+      <div class="story-grid">
+        {% for post in posts %}
+          <article class="story{% if forloop.first %} story-featured{% endif %}">
+            {% if post.image or post.video %}
+              <div class="story-media">
+                {% if post.image %}
+                  <img src="{{ post.image.url }}" alt="Image accompanying {{ post.title }}" loading="lazy">
+                {% elif post.video %}
+                  <video controls preload="metadata" aria-label="Video: {{ post.title }}">
+                    <source src="{{ post.video.url }}" type="video/mp4">
+                    Your browser does not support video playback.
+                  </video>
+                {% endif %}
+              </div>
+            {% endif %}
+            <div class="story-content">
+              <span class="category">{{ post.category }}</span>
+              <h3>{{ post.title }}</h3>
+              <p class="story-excerpt">{{ post.body|truncatewords:42 }}</p>
+              <p class="story-byline">Shared by {{ post.author.username }} <span aria-hidden="true">·</span> {{ post.created_at|date:"j M Y" }}</p>
+            </div>
+          </article>
+        {% empty %}
+          <div class="empty-state">
+            <h3>Our first stories are just around the corner.</h3>
+            <p>Check back soon for practical ideas and experiences from the community.</p>
+          </div>
+        {% endfor %}
+      </div>
+    </section>
+
+    <section class="community-band" aria-labelledby="premium-title">
+      <div class="wrap community-inner">
+        <div>
+          <p class="eyebrow" style="color: var(--gold);">More support, more connection</p>
+          <h2 id="premium-title">Make room for a little more wellbeing.</h2>
+          <p>Explore premium videos and one-to-one consultations designed to support your healthy-living journey.</p>
+        </div>
+        <a class="button" href="{% url 'premium_home' %}">Explore premium</a>
+      </div>
+    </section>
+
+    <section class="partners wrap" aria-labelledby="partners-title">
+      <h2 class="partners-heading" id="partners-title">Community partners</h2>
+      <div class="partner-grid">
+        {% for ad in adverts %}
+          {% if ad.banner %}
+            <div class="partner">
+              {% if ad.link %}<a href="{{ ad.link }}" target="_blank" rel="noopener noreferrer" aria-label="Visit {{ ad.client_name }}">{% endif %}
+                <img src="{{ ad.banner.url }}" alt="{{ ad.client_name }}" loading="lazy">
+              {% if ad.link %}</a>{% endif %}
+              <p class="partner-name">{{ ad.client_name }}</p>
+            </div>
+          {% endif %}
+        {% empty %}
+          <p class="no-partners">We are growing our network of community partners.</p>
+        {% endfor %}
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <p><strong>50+ SuperSeniors</strong> · Strong. Wise. Still thriving.</p>
+      <p>Healthy living is better together.</p>
+    </div>
+  </footer>
+</body>
+</html>

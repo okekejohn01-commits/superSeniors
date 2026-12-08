@@ -1,0 +1,63 @@
+{% extends 'core/base.html' %}
+{% block content %}
+<div class="container py-4">
+  <div class="row justify-content-center">
+    <div class="col-md-7">
+
+      <div class="text-center mb-4" style="background:#FFF8E1; padding:25px; border-radius:15px;">
+        <h2>💬 Ask for 1-on-1 Consultation</h2>
+        <p class="lead">Ask Admin anything — health, fitness, food, life.<br>Admin will reply soon in your Premium Portal.</p>
+      </div>
+
+      <div class="card shadow-sm" style="border-radius:15px;">
+        <div class="card-body p-4">
+          <form method="POST">
+            {% csrf_token %}
+
+            {% for field in form %}
+              <div class="mb-3">
+                <label class="form-label" style="font-size:18px; font-weight:bold;">
+                  {{ field.label }}
+                </label>
+                {{ field }}
+                {% if field.help_text %}
+                  <small class="text-muted">{{ field.help_text }}</small>
+                {% endif %}
+                {% for error in field.errors %}
+                  <div class="text-danger">{{ error }}</div>
+                {% endfor %}
+              </div>
+            {% endfor %}
+
+            <button type="submit" class="btn btn-danger btn-lg w-100">
+              📩 Send My Question to Admin
+            </button>
+            <a href="{% url 'premium_home' %}" class="btn btn-outline-secondary w-100 mt-2">
+              ← Back to Premium Portal
+            </a>
+          </form>
+        </div>
+      </div>
+
+      <p class="text-center text-muted mt-3">
+        🔒 Only you and Admin can see your question.
+      </p>
+
+    </div>
+  </div>
+</div>
+
+<style>
+  /* Make the question box big & easy to type in for seniors */
+  textarea, input[type="text"], select {
+    width: 100%;
+    padding: 12px;
+    font-size: 17px;
+    border-radius: 10px;
+    border: 1px solid #ccc;
+  }
+  textarea {
+    min-height: 140px;
+  }
+</style>
+{% endblock %}
