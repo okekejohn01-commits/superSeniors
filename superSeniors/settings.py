@@ -35,6 +35,9 @@ if '*' in ALLOWED_HOSTS:
     ALLOWED_HOSTS = ['*']
 else:
     ALLOWED_HOSTS += ['superseniors-production.up.railway.app', '.up.railway.app']
+CSRF_TRUSTED_ORIGINS = ['https://superseniors-production.up.railway.app']
+
+
 
 
 # Application definition
